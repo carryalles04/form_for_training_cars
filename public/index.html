@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Φορμα Συλογης δεδομενων</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Συλογή Δεδομένων</h1>
+                <button id="newCarBtn" type="button" class="new-car-btn">+ Νέο Αυτοκίνητο</button>
+            </div>
+            <div class="button-group">
+                <input type="file" id="fileInput" accept=".json" style="display: none;">
+                <button id="loadFileBtn" type="button">Φόρτωση JSON</button>
+                <button id="saveBtn" type="button">Αποθήκευση</button>
+                <button id="exportBtn" type="button">Εξαγωγή JSON</button>
+                <button id="clearBtn" type="button">Καθαρισμός</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="car-list-sidebar">
+                <div class="search-section">
+                    <input type="text" id="carSearch" placeholder="Αναζήτηση αυτοκινήτων...">
+                    <div class="car-stats">
+                        <div class="stats-item">
+                            <span class="stats-label">Σύνολο:</span>
+                            <span class="stats-value" id="totalCars">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cars-list" id="carsList">
+                    <div class="loading">Φόρτωση...</div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <form id="carForm">
+                    <!-- Car Basic Info -->
+                    <section class="form-group">
+                        <h2>Βασικά Στοιχεία Αυτοκινήτου</h2>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="carId">ID Αυτοκινήτου:</label>
+                                <input type="text" id="carId" name="car.id" placeholder="π.χ. BMW_E46_320i">
+                                <small>Μοναδικός κωδικός αναγνώρισης</small>
+                            </div>
+                            <div class="field">
+                                <label for="brand">Μάρκα:</label>
+                                <input type="text" id="brand" name="car.brand" placeholder="π.χ. BMW" required>
+                                <small>Μάρκα του αυτοκινήτου</small>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="model">Μοντέλο:</label>
+                                <input type="text" id="model" name="car.model" placeholder="π.χ. 320i" required>
+                                <small>Μοντέλο του αυτοκινήτου</small>
+                            </div>
+                            <div class="field">
+                                <label for="generation">Καρότσα (Σασί):</label>
+                                <input type="text" id="generation" name="car.generation" placeholder="π.χ. E36, F30">
+                                <small>Κωδικός σασί/καροτσερίας</small>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="version">Έκδοση:</label>
+                                <input type="text" id="version" name="car.version" placeholder="π.χ. Executive, Sport">
+                                <small>Έκδοση/Εξοπλισμός (προαιρετικό)</small>
+                            </div>
+                            <div class="field">
+                                <label for="year">Έτος:</label>
+                                <input type="number" id="year" name="car.year" placeholder="π.χ. 2001" min="1950" max="2024" required>
+                                <small>Έτος κατασκευής</small>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Engine -->
+                    <section class="form-group">
+                        <h2>Κινητήρας</h2>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="engineCode">Κωδικός Κινητήρα:</label>
+                                <input type="text" id="engineCode" name="car.engine.code" placeholder="π.χ. M43B18">
+                                <small>Κωδικός κινητήρα από τον κατασκευαστή</small>
+                            </div>
+                            <div class="field">
+                                <label for="engineType">Τύπος Κινητήρα:</label>
+                                <select id="engineType" name="car.engine.type">
+                                    <option value="">Επιλέξτε...</option>
+                                    <option value="gasoline">Βενζίνη</option>
+                                    <option value="diesel">Πετρέλαιο</option>
+                                    <option value="hybrid">Υβριδικός</option>
+                                    <option value="electric">Ηλεκτρικός</option>
+                                </select>
+                                <small>Τύπος κινητήρα</small>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="cylinders">Κύλινδροι:</label>
+                                <input type="number" id="cylinders" name="car.engine.cylinders" placeholder="π.χ. 4" min="1" max="16">
+                                <small>Αριθμός κυλίνδρων</small>
+                            </div>
+                            <div class="field">
+                                <label for="displacement">Κυβισμός (cc):</label>
+                                <input type="number" id="displacement" name="car.engine.displacement_cc" placeholder="π.χ. 1800">
+                                <small>Κυβισμός σε κυβικά εκατοστά</small>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="horsepower">Ιπποδύναμη (HP):</label>
+                                <input type="number" id="horsepower" name="car.engine.horsepower_hp" placeholder="π.χ. 140">
+                                <small>Ιπποδύναμη κινητήρα</small>
+                            </div>
+                            <div class="field">
+                                <label for="timingSystem">Σύστημα Χρονισμού:</label>
+                                <select id="timingSystem" name="car.engine.timing_system">
+                                    <option value="">Επιλέξτε...</option>
+                                    <option value="belt">Ιμάντας</option>
+                                    <option value="chain">Καδένα</option>
+                                </select>
+                                <small>Ιμάντας ή καδένα χρονισμού</small>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="aspiration">Αναρρόφηση:</label>
+                                <select id="aspiration" name="car.engine.aspiration">
+                                    <option value="">Επιλέξτε...</option>
+                                    <option value="naturally_aspirated">Ατμοσφαιρικός</option>
+                                    <option value="turbo">Turbo</option>
+                                    <option value="compressor">Κομπρέσορας</option>
+                                </select>
+                                <small>Τύπος αναρρόφησης αέρα</small>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="engineNotes">Σημειώσεις Κινητήρα:</label>
+                            <textarea id="engineNotes" name="car.engine.notes" placeholder="Πρόσθετες πληροφορίες για τον κινητήρα"></textarea>
+                        </div>
+                    </section>
+
+                    <!-- Transmission -->
+                    <section class="form-group">
+                        <h2>Κιβώτιο Ταχυτήτων</h2>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="transmissionType">Τύπος:</label>
+                                <select id="transmissionType" name="car.transmission.type">
+                                    <option value="">Επιλέξτε...</option>
+                                    <option value="manual">Χειροκίνητο</option>
+                                    <option value="automatic">Αυτόματο</option>
+                                    <option value="cvt">CVT</option>
+                                    <option value="semi_automatic">Ημιαυτόματο</option>
+                                </select>
+                                <small>Τύπος κιβωτίου ταχυτήτων</small>
+                            </div>
+                            <div class="field">
+                                <label for="gears">Ταχύτητες:</label>
+                                <input type="number" id="gears" name="car.transmission.gears" placeholder="π.χ. 5" min="3" max="10">
+                                <small>Αριθμός ταχυτήτων</small>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="driveType">Κίνηση:</label>
+                                <select id="driveType" name="car.transmission.drive_type">
+                                    <option value="">Επιλέξτε...</option>
+                                    <option value="fwd">Εμπρόσθια (FWD)</option>
+                                    <option value="rwd">Οπίσθια (RWD)</option>
+                                    <option value="awd">Τετρακίνηση (AWD)</option>
+                                    <option value="4wd">4WD</option>
+                                </select>
+                                <small>Τύπος κίνησης του αυτοκινήτου</small>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="transmissionNotes">Σημειώσεις Κιβωτίου:</label>
+                            <textarea id="transmissionNotes" name="car.transmission.notes" placeholder="Πρόσθετες πληροφορίες για το κιβώτιο"></textarea>
+                        </div>
+                    </section>
+
+                    <!-- Body -->
+                    <section class="form-group">
+                        <h2>Αμάξωμα</h2>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="bodyType">Τύπος Αμαξώματος:</label>
+                                <select id="bodyType" name="car.body.type">
+                                    <option value="">Επιλέξτε...</option>
+                                    <option value="sedan">Sedan</option>
+                                    <option value="hatchback">Hatchback</option>
+                                    <option value="wagon">Station Wagon</option>
+                                    <option value="suv">SUV</option>
+                                    <option value="coupe">Coupe</option>
+                                    <option value="convertible">Καμπριολέ</option>
+                                </select>
+                                <small>Τύπος αμαξώματος</small>
+                            </div>
+                            <div class="field">
+                                <label for="doors">Πόρτες:</label>
+                                <input type="number" id="doors" name="car.body.doors" placeholder="π.χ. 4" min="2" max="5">
+                                <small>Αριθμός πορτών</small>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="seats">Θέσεις:</label>
+                                <input type="number" id="seats" name="car.body.seats" placeholder="π.χ. 5" min="2" max="9">
+                                <small>Αριθμός θέσεων</small>
+                            </div>
+                            <div class="field">
+                                <label for="sunroof">Ηλιοροφή:</label>
+                                <select id="sunroof" name="car.body.sunroof">
+                                    <option value="">Επιλέξτε...</option>
+                                    <option value="none">Όχι</option>
+                                    <option value="manual">Χειροκίνητη</option>
+                                    <option value="electric">Ηλεκτρική</option>
+                                    <option value="panoramic">Πανοραμική</option>
+                                </select>
+                                <small>Τύπος ηλιοροφής</small>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="colorOptions">Διαθέσιμα Χρώματα:</label>
+                            <input type="text" id="colorOptions" name="car.body.color_options" placeholder="π.χ. μαύρο, λευκό, γκρι (χωρισμένα με κόμμα)">
+                            <small>Διαθέσιμα χρώματα χωρισμένα με κόμμα</small>
+                        </div>
+                        <div class="field">
+                            <label for="bodyNotes">Σημειώσεις Αμαξώματος:</label>
+                            <textarea id="bodyNotes" name="car.body.notes" placeholder="Πρόσθετες πληροφορίες για το αμάξωμα"></textarea>
+                        </div>
+                    </section>
+
+                    <!-- Faults Sections -->
+                    <div id="faultsContainer">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+
+                    <!-- Maintenance Schedule -->
+                    <section class="form-group">
+                        <h2>Πρόγραμμα Συντήρησης</h2>
+                        <div id="maintenanceContainer">
+                            <button type="button" id="addMaintenanceBtn" class="add-btn">+ Προσθήκη Εργασίας Συντήρησης</button>
+                        </div>
+                    </section>
+
+                    <!-- Metadata -->
+                    <section class="form-group">
+                        <h2>Μεταδεδομένα</h2>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="createdBy">Δημιουργήθηκε από:</label>
+                                <input type="text" id="createdBy" name="car.metadata.created_by" placeholder="Όνομα χρήστη">
+                                <small>Όνομα χρήστη που δημιούργησε την εγγραφή</small>
+                            </div>
+                            <div class="field">
+                                <label for="updatedBy">Ενημερώθηκε από:</label>
+                                <input type="text" id="updatedBy" name="car.metadata.updated_by" placeholder="Όνομα χρήστη">
+                                <small>Όνομα χρήστη που ενημέρωσε την εγγραφή</small>
+                            </div>
+                        </div>
+                    </section>
+                </form>
+            </div>
+
+            <div class="json-preview">
+                <h2>Live JSON pre</h2>
+                <pre id="jsonPreview">{}</pre>
+            </div>
+        </div>
+
+        <div class="bottom-actions">
+            <button id="saveBottomBtn" type="button" class="save-bottom-btn">Αποθήκευση Δεδομένων</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

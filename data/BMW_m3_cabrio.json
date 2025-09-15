@@ -1,0 +1,49 @@
+{
+  "car": {
+    "id": "BMW_m3_cabrio",
+    "brand": "bmw",
+    "model": "m3",
+    "generation": "e36",
+    "version": "",
+    "year": "1998",
+    "engine": {
+      "code": "s54b32a",
+      "type": "gasoline",
+      "cylinders": "6",
+      "displacement_cc": "3200",
+      "horsepower_hp": "320",
+      "timing_system": "chain",
+      "aspiration": "turbo",
+      "notes": ""
+    },
+    "transmission": {
+      "type": "manual",
+      "gears": "6",
+      "drive_type": "rwd",
+      "notes": ""
+    },
+    "body": {
+      "type": "coupe",
+      "doors": "2",
+      "seats": "5",
+      "sunroof": "",
+      "color_options": [],
+      "notes": ""
+    },
+    "general_faults": [],
+    "engine_faults": [],
+    "transmission_faults": [],
+    "brake_faults": [],
+    "suspension_faults": [],
+    "cabin_faults": [],
+    "electronics_faults": [],
+    "body_faults": [],
+    "maintenance_schedule": [],
+    "metadata": {
+      "created_by": "",
+      "created_at": "2025-09-15T00:50:15.736Z",
+      "updated_by": "",
+      "updated_at": "2025-09-15T00:52:06.511Z"
+    }
+  }
+}
